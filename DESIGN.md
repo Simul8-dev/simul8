@@ -180,15 +180,26 @@ The surface has four parts, all implemented:
 
 - **Control plane record.** `GET/POST /v1/provider-configs` on `simul8:control`
   stores the per-environment provider configuration and the enable switch in
-  `control.env_provider_configs`.
+  `control.env_provider_configs`, and publishes
+  `simul8:control:provider:configured` (`family`, `provider_kind`, `enabled`)
+  to the `simul8` stream family.
 - **Family declaration.** Each family service exposes `GET /v1/provider-config`
   (from `simul8::runtime`) declaring the provider-config rows an environment
   must configure - the provider kind, the config keys and the destination the
   operator points at the simulator (design §4.5(c)). The declaration comes
   from `SimulatorConfig::declaring`, so no console hardcodes a family's form.
-- **Opt-in adoption.** `POST /v1/provider-config` adopts the simulator for the
-  calling environment: the same provider configuration shape plus the enable
-  switch, nothing defaulted.
+- **Opt-in adoption.** `POST /v1/provider-config` on the family service adopts
+  the simulator for the calling environment: the same provider configuration
+  shape plus the enable switch, nothing defaulted. The family owns the grant,
+  so one call writes an `enabled` row in `{schema}.simulators` for every
+  simulator id the family owns and returns them (`simulators`).
+- **Gate authority.** The family's own `{schema}.simulators` enabled row is
+  what the interlock reads - a row in the control plane's
+  `control.env_provider_configs` is the operator-facing record, not a second
+  gate. The read-side opt-in cache (`opt_in`/`active_opt_in`) is loaded at
+  boot and refreshed by a direct Bus consumer on the env-scoped `simul8`
+  stream when `simul8:control:provider:configured` names this family; it never
+  sits on the request path.
 - **Safety interlock.** Every protocol handler calls
   `simul8::runtime::gate_protocol`: a simulator answers only where the
   environment opted in AND enabled the simulator; otherwise it refuses 503
