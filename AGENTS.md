@@ -35,8 +35,12 @@
 | `simul8-cards/` | ISO 8583, ISO 20022 card, debit rail, wallet token service, scheme services (`simul8:cards`) |
 | `simul8-payments/` | Outbound payment schemes and bank rails (`simul8:payments`) |
 | `simul8-data/` | Identity verification, sanctions watchlist, collateral feed (`simul8:data`) |
+| `simul8-clearing/` | Clearing house, crypto custodian, regulatory reporting portals (`simul8:clearing`) |
+| `simul8-markets/` | Market venue feed, FIX/OUCH order entry (`simul8:markets`) |
+| `simul8-openbanking/` | Open-finance FDX v6 provider surface (`simul8:openbanking`) |
 | `simul8-console/` | Flutter operator console (built on `sentin8/sentin8-flutter`) |
 | `simul8-site/` | Public website (`simul.sentin8.dev`) |
+| `.github/` | Organisation profile repo (`Simul8-dev/.github`): the GitHub org landing page, the shared CI lane and dependabot |
 
 ## Build, run, and enroll
 

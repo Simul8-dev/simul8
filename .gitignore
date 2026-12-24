@@ -17,5 +17,8 @@
 .idea/
 .vscode/
 
+# Local org-repo clone (never commit)
+/.github/
+
 # Rust build output
 /target/
