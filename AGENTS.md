@@ -9,7 +9,7 @@
 
 - Domain unit: **extension** (`simul8/vertical-registry.json` declares
   `kind: extension` - the third extension after serv8 and dev8). GitHub org:
-  `Simul8-dev`. Website: `simul8.sentin8.dev`.
+  `Simul8-dev`. Website: `simul.sentin8.dev`.
 - Group version: `VERSION` = `1.0.0`.
 - Platform facade: `sentin8` git tag (current platform SDK line). Group
   facade: `simul8-sdk`.
@@ -36,7 +36,7 @@
 | `simul8-payments/` | Outbound payment schemes and bank rails (`simul8:payments`) |
 | `simul8-data/` | Identity verification, sanctions watchlist, collateral feed (`simul8:data`) |
 | `simul8-console/` | Flutter operator console (built on `sentin8/sentin8-flutter`) |
-| `simul8-site/` | Public website (`simul8.sentin8.dev`) |
+| `simul8-site/` | Public website (`simul.sentin8.dev`) |
 
 ## Build, run, and enroll
 

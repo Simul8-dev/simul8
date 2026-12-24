@@ -61,7 +61,7 @@ SERVICE_DIRS := $(addprefix simul8-,$(SERVICE_KINDS))
 
 stamp_env = SENTIN8_BUILD_PROFILE=$(if $(RELEASE),release,debug) SENTIN8_GIT_SHA=$$(git rev-parse --short HEAD 2>/dev/null)
 
-.PHONY: help init enroll build build-sdk build-services test sqlx-prepare clean status start stop
+.PHONY: help init enroll build build-sdk build-services test sqlx-prepare openapi clean status start stop
 
 help: ## Show this help
 	@echo "simul8/ extension group"
@@ -96,6 +96,18 @@ sqlx-prepare: ## Regenerate the .sqlx offline caches against the live dev DB
 	@set -e; for s in $(SERVICES); do \
 		echo "== simul8-$$s"; \
 		( cd simul8-$$s && $(sqlx_env) && unset SQLX_OFFLINE && $(CARGO) sqlx prepare --workspace ); \
+	done
+
+# The market, clearing and open-finance families ship as enrolled services
+# too; they are not in the core build order above but their specs publish the
+# same way (site API pages harvest docs/openapi.json).
+SPEC_SERVICES := $(SERVICES) clearing markets openbanking
+
+openapi: ## Dump each service's OpenAPI document to docs/openapi.json
+	@set -e; for s in $(SPEC_SERVICES); do \
+		echo "== simul8-$$s"; \
+		( cd simul8-$$s && $(sqlx_env) && mkdir -p docs && \
+		  $(CARGO) run --quiet -- --print-registration --section=openapi > docs/openapi.json ); \
 	done
 
 status: ## Show this extension's services in the captain fleet

@@ -1,6 +1,6 @@
 # simul8 - the Sentin8 external platform simulators extension
 
-**Website: [simul8.sentin8.dev](https://simul8.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
+**Website: [simul.sentin8.dev](https://simul.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
 
 > Audience: anyone evaluating or onboarding to simul8. This file is the
 > overview (what the extension is, why it exists, how it fits the platform).
@@ -67,9 +67,12 @@ harnesses, and outside parties with no simulator at all.
 | `{service}/DESIGN.md` | Per-service Detailed Design Document (tables, endpoints, invariants) |
 | `{service}/BUSINESS.md` | Per-service business functionality |
 | `{service}/README.md` | Per-service overview |
+| `{service}/PRODUCT.md` | The product guide the public website harvests |
+| `simul8-site/` | The public website (`simul.sentin8.dev`), built on the shared site engine |
 
-The programme design of record is the tree-root
-`design/sentin8-simul8-simulators-design.md`.
+The public website is `simul.sentin8.dev`, built from this repository's
+services by `simul8/simul8-site`. The programme design of record is the
+tree-root `design/sentin8-simul8-simulators-design.md`.
 
 ## 4. Architecture
 
