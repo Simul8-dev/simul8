@@ -1,0 +1,47 @@
+[
+  {
+    "service_type": "simul8:control",
+    "binary": "simul8-control",
+    "database_env_vars": ["SIMUL8_CONTROL_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:mobile",
+    "binary": "simul8-mobile",
+    "database_env_vars": ["SIMUL8_MOBILE_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:mail",
+    "binary": "simul8-mail",
+    "database_env_vars": ["SIMUL8_MAIL_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:push",
+    "binary": "simul8-push",
+    "database_env_vars": ["SIMUL8_PUSH_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:pki",
+    "binary": "simul8-pki",
+    "database_env_vars": ["SIMUL8_PKI_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:identity",
+    "binary": "simul8-identity",
+    "database_env_vars": ["SIMUL8_IDENTITY_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:cards",
+    "binary": "simul8-cards",
+    "database_env_vars": ["SIMUL8_CARDS_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:payments",
+    "binary": "simul8-payments",
+    "database_env_vars": ["SIMUL8_PAYMENTS_DATABASE_URL"]
+  },
+  {
+    "service_type": "simul8:data",
+    "binary": "simul8-data",
+    "database_env_vars": ["SIMUL8_DATA_DATABASE_URL"]
+  }
+]
