@@ -194,12 +194,16 @@ The surface has four parts, all implemented:
   so one call writes an `enabled` row in `{schema}.simulators` for every
   simulator id the family owns and returns them (`simulators`).
 - **Gate authority.** The family's own `{schema}.simulators` enabled row is
-  what the interlock reads - a row in the control plane's
-  `control.env_provider_configs` is the operator-facing record, not a second
-  gate. The read-side opt-in cache (`opt_in`/`active_opt_in`) is loaded at
-  boot and refreshed by a direct Bus consumer on the env-scoped `simul8`
-  stream when `simul8:control:provider:configured` names this family; it never
-  sits on the request path.
+  what the interlock reads. The control plane's `env_provider_configs` row is
+  the operator-facing record and its `enabled` switch is carried onto the
+  family's gate rows: `refresh_opt_in` seeds them at boot, and the direct Bus
+  consumer on the env-scoped `simul8` stream overwrites them when
+  `simul8:control:provider:configured` names this family - so an operator's
+  disable takes effect without a restart, and a boot-time seed never clobbers
+  a per-simulator enable/disable made on the family (`POST
+  /v1/simulators/{simulator}/enable|disable`). The read-side opt-in cache
+  (`opt_in`/`active_opt_in`) is loaded at boot and refreshed by the same
+  consumer; it never sits on the request path.
 - **Safety interlock.** Every protocol handler calls
   `simul8::runtime::gate_protocol`: a simulator answers only where the
   environment opted in AND enabled the simulator; otherwise it refuses 503
